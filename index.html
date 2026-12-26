@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Skanna EAN-koder och hitta SKU direkt i produktregistret.">
+  <title>EAN Lookup</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand-mark">E</div>
+      <div><h1>EAN Lookup</h1><p>Skanna · Hitta · Klart</p></div>
+      <span id="connection" class="status">Redo</span>
+    </header>
+
+    <section class="panel scanner-panel">
+      <div class="section-heading">
+        <div><span class="eyebrow">PRODUKTSÖKNING</span><h2>Skanna streckkod</h2></div>
+        <span class="camera-icon" aria-hidden="true">▦</span>
+      </div>
+      <div class="video-wrap" id="videoWrap">
+        <video id="video" muted playsinline></video>
+        <div class="scan-frame"><i></i></div>
+        <div class="video-hint" id="videoHint">Kamerabilden visas här</div>
+      </div>
+      <div class="button-row">
+        <button id="startBtn" class="button primary">Starta skanning</button>
+        <button id="stopBtn" class="button secondary" disabled>Stoppa</button>
+      </div>
+      <p class="hint">Tillåt kameraåtkomst när webbläsaren frågar. Kameran kräver HTTPS (GitHub Pages fungerar).</p>
+    </section>
+
+    <section class="panel result-panel" aria-live="polite">
+      <div class="section-heading"><div><span class="eyebrow">SÖKRESULTAT</span><h2 id="resultTitle">Väntar på skanning</h2></div><span id="resultBadge" class="result-badge neutral">Ingen sökning</span></div>
+      <div id="resultContent" class="result-content">
+        <div class="empty-icon">⌕</div>
+        <p>Skanna en EAN-kod eller skriv in den manuellt nedan.</p>
+      </div>
+      <div class="manual-search">
+        <label for="eanInput">Sök EAN manuellt</label>
+        <div class="input-row">
+          <input id="eanInput" inputmode="numeric" autocomplete="off" placeholder="Ange EAN-kod">
+          <button id="lookupBtn" class="button primary">Sök</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel data-panel">
+      <div class="section-heading">
+        <div><span class="eyebrow">PRODUKTREGISTER</span><h2>CSV-data</h2></div>
+        <span id="dataStatus" class="result-badge neutral">Inte inläst</span>
+      </div>
+      <div class="data-info">
+        <div><strong id="productCount">0</strong><span>Produkter</span></div>
+        <div><strong id="lastUpdated">—</strong><span>Senast hämtad</span></div>
+      </div>
+      <button id="refreshBtn" class="button secondary full">↻ Uppdatera CSV från GitHub</button>
+      <p class="hint">Uppdatering sker manuellt när du trycker på knappen. Senast inlästa register sparas även lokalt på enheten.</p>
+      <p id="loadMessage" class="load-message">Läser in products.csv …</p>
+    </section>
+
+    <footer>EAN Lookup <span>•</span> Produktregister från GitHub</footer>
+  </main>
+  <script src="https://unpkg.com/@zxing/browser@0.1.5/umd/index.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
